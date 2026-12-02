@@ -14,7 +14,7 @@ const RecoveryStatsCards = ({ stats, alLimite }) => (
                         <span className={`text-2xl font-black ${alLimite ? 'text-brand-accent-dark' : 'text-slate-800'}`}>
                             {stats.recuperacion_usadas || 0}
                         </span>
-                        <span className="text-sm font-bold text-brand-muted">/ {stats.limite_permitido || 2} usadas</span>
+                        <span className="text-sm font-bold text-brand-muted">/ {stats.limite_permitido || 0} usadas</span>
                     </div>
                 </div>
             </div>
