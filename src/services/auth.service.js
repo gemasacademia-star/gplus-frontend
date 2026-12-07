@@ -4,7 +4,6 @@ import {
   saveAuthTokens,
   getRefreshToken,
   clearAuthTokens,
-  isSafariBrowser,
   enableTokenFallback,
   disableTokenFallback,
   isTokenFallbackEnabled,
@@ -52,28 +51,27 @@ export const loginService = async (identifier, password) => {
     // Default policy: keep fallback disabled and rely on HttpOnly cookies.
     disableTokenFallback();
 
-    if (isSafariBrowser()) {
-      try {
-        const profileProbeResponse = await fetch(`${API_URL}/auth/profile`, {
-          method: 'GET',
-          credentials: 'include',
-        });
+    // G-32: probar la cookie en todos los navegadores (Chrome iOS, apps internas, etc.), no solo Safari.
+    try {
+      const profileProbeResponse = await fetch(`${API_URL}/auth/profile`, {
+        method: 'GET',
+        credentials: 'include',
+      });
 
-        // Cookie path works in Safari; no storage fallback needed.
-        if (!profileProbeResponse.ok) {
-          throw new Error('Cookie probe failed');
-        }
-      } catch {
-        // Safari fallback: activate storage + bearer only when cookie auth fails.
-        if (!accessToken || !refreshToken) {
-          clearVisibleAuthCookies();
-          clearAuthTokens();
-          throw new Error('No se pudo activar la sesión segura en Safari. Intenta nuevamente.');
-        }
-
-        enableTokenFallback();
-        saveAuthTokens({ accessToken, refreshToken });
+      // Solo un 401 significa que la cookie no llegó; otro error del servidor no es motivo para el fallback.
+      if (profileProbeResponse.status === 401) {
+        throw new Error('Cookie probe failed');
       }
+    } catch {
+      // Fallback: activate storage + bearer only when cookie auth fails.
+      if (!accessToken || !refreshToken) {
+        clearVisibleAuthCookies();
+        clearAuthTokens();
+        throw new Error('No se pudo activar la sesión segura. Intenta nuevamente.');
+      }
+
+      enableTokenFallback();
+      saveAuthTokens({ accessToken, refreshToken });
     }
   }
 
