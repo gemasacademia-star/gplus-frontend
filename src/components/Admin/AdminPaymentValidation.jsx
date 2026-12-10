@@ -94,14 +94,24 @@ const AdminPaymentValidation = ({ onBack, paymentData, onSuccess }) => {
     const handleVerify = async () => {
         if (validationStatus === 'PENDIENTE') return toast.error("Elige APROBADO o RECHAZADO");
         setLoading(true);
+        // fetch no lanza con 4xx/5xx: sin esto el rechazo del backend queda invisible (G-34)
+        const mostrarError = async (response) => {
+            const { message, details } = await response.json();
+            const choques = details?.codigo === 'CHOQUE_RECUPERACION' ? details.choques : [];
+            const detalle = choques
+                .map(c => `La clase del ${formatFechaLocal(c.fecha)} a las ${c.hora} choca con la recuperación #${c.recuperacion_id} ya programada.`)
+                .join(' ');
+            toast.error(detalle || message || "Error en la validación", { duration: 8000 });
+        };
         try {
             // Solo intentamos actualizar la fecha si es el primer pago
             // (una orden de merch no tiene inscripciones: no hay fecha de ciclo que ajustar)
             if (validationStatus === 'APROBADO' && infoFinanciera.esPrimerPago && inscripcionesVinculadas.length > 0) {
-                await apiFetch.patch(
+                const patchResponse = await apiFetch.patch(
                     API_ROUTES.INSCRIPCIONES.ACTUALIZAR_FECHA_PAQUETE(paymentData.cuenta_id),
                     { nuevaFecha: fechaInicioClases }
                 );
+                if (!patchResponse.ok) return await mostrarError(patchResponse);
             }
 
             const payload = {
@@ -117,6 +127,8 @@ const AdminPaymentValidation = ({ onBack, paymentData, onSuccess }) => {
                 toast.success(infoFinanciera.esPagoCompleto ? "Pago Total Liquidado 🎉" : "Abono Parcial Registrado ✅");
                 if (onSuccess) onSuccess();
                 onBack();
+            } else {
+                await mostrarError(response);
             }
         } catch (e) {
             console.error('Error en handleVerify:', e);
