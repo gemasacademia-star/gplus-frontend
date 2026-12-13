@@ -9,6 +9,15 @@ const agenteService = {
     return result.data;
   },
 
+  obtenerEstabilidad: async ({ refresh = false, signal } = {}) => {
+    const url = refresh
+      ? `${API_ROUTES.AGENTE_CHATS.ESTABILIDAD}?refresh=1`
+      : API_ROUTES.AGENTE_CHATS.ESTABILIDAD;
+    const response = await apiFetch.get(url, { signal });
+    const result = await parseJsonResponse(response, 'Error al verificar estabilidad del agente');
+    return result.data;
+  },
+
   obtenerDashboard: async ({ fechaDesde = '', fechaHasta = '', refresh = false, signal } = {}) => {
     const params = new URLSearchParams();
     if (fechaDesde) params.set('fechaDesde', fechaDesde);

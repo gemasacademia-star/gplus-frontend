@@ -204,6 +204,7 @@ export const API_ROUTES = {
   },
   AGENTE_CHATS: {
     RESUMEN: "/agente-chats/resumen",
+    ESTABILIDAD: "/agente-chats/estabilidad",
     DASHBOARD: "/agente-chats/dashboard",
     CONVERSACIONES: "/agente-chats/conversaciones",
     MENSAJES: (threadId) => `/agente-chats/conversaciones/${encodeURIComponent(threadId)}/mensajes`,

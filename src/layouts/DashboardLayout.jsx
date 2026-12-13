@@ -1,16 +1,27 @@
 import React, { useState, Suspense } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Menu, X, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import MobileNavbarAdmin from '../components/MobileNavbarAdmin'; // ✅ Importamos la nueva barra
+import AgentStabilityBadge from '../components/Admin/AgentStabilityBadge';
 import LoadingSpinner from '../components/shared/LoadingSpinner';
 import { THEME_ASSETS } from "../config/themeAssets.js";
 import { COMPANY_NAME } from '../config/branding';
 
+const AGENT_ADMIN_PATHS = [
+    '/dashboard/admin/agente-chats',
+    '/dashboard/admin/agente-dashboard',
+];
+
 const DashboardLayout = () => {
     const [isSidebarOpen, setSidebarOpen] = useState(false);
     const { user, loading } = useAuth();
+    const location = useLocation();
+
+    const isAgentView = AGENT_ADMIN_PATHS.some(
+        (path) => location.pathname === path || location.pathname.startsWith(`${path}/`)
+    );
 
     const userData = user?.user || user; 
     
@@ -40,19 +51,23 @@ const DashboardLayout = () => {
             <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
                 {/* HEADER */}
-                <header className="bg-brand-surface border-b-2 border-brand-primary/10 h-20 flex items-center justify-between px-4 sm:px-8 z-10">
+                <header className="bg-brand-surface border-b-2 border-brand-primary/10 h-20 flex items-center justify-between gap-3 px-4 sm:px-8 z-10">
                     
                     {/* El botón de menú lateral fue removido de aquí */}
 
-                    <div className="md:hidden flex items-center">
-                        <img
-                            src={THEME_ASSETS.logo}
-                            alt={`${COMPANY_NAME} Logo`}
-                            className="h-10 w-auto filter drop-shadow-[0_0_3px_rgba(255,255,255,1)]"
-                        />
+                    <div className="flex items-center gap-3 min-w-0">
+                        <div className="md:hidden flex items-center shrink-0">
+                            <img
+                                src={THEME_ASSETS.logo}
+                                alt={`${COMPANY_NAME} Logo`}
+                                className="h-10 w-auto filter drop-shadow-[0_0_3px_rgba(255,255,255,1)]"
+                            />
+                        </div>
+
+                        {isAgentView && <AgentStabilityBadge />}
                     </div>
 
-                    <div className="flex items-center gap-4 ml-auto">
+                    <div className="flex items-center gap-4 ml-auto shrink-0">
                         <div className="hidden sm:block w-px h-10 bg-slate-200 mx-2"></div>
                         <div className="flex items-center gap-4 group">
                             <div className="text-right hidden md:block">
