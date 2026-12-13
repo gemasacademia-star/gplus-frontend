@@ -5,7 +5,7 @@ import {
     MapPin, CalendarRange, BarChart3, TicketPercent,
     UserCog, GraduationCap, DollarSign, Activity, Settings, LogOut, History,
     Megaphone, Ticket, Sparkles, Layers,
-    Receipt, Gift, PackageCheck, CreditCard
+    Receipt, Gift, PackageCheck, CreditCard, MessageSquare
 } from 'lucide-react';
 import { logoutService } from '../services/auth.service';
 import toast from 'react-hot-toast';
@@ -68,6 +68,12 @@ const MobileNavbarAdmin = () => {
                                 <NavLink to="/dashboard/admin/students" onClick={toggleMenu} className="flex items-center gap-4 text-blue-100/70 px-3 py-2.5 rounded-xl hover:bg-white/5 text-[12px] font-bold uppercase tracking-wide"><GraduationCap size={16} className="text-blue-400" /> Alumnos</NavLink>
                                 <NavLink to="/dashboard/admin/entregas-merch" onClick={toggleMenu} className="flex items-center gap-4 text-blue-100/70 px-3 py-2.5 rounded-xl hover:bg-white/5 text-[12px] font-bold uppercase tracking-wide"><PackageCheck size={16} className="text-blue-400" /> Entregas Merch</NavLink>
                                 <NavLink to="/dashboard/admin/teachers" onClick={toggleMenu} className="flex items-center gap-4 text-blue-100/70 px-3 py-2.5 rounded-xl hover:bg-white/5 text-[12px] font-bold uppercase tracking-wide"><UserCog size={16} className="text-blue-400" /> Coordinadores</NavLink>
+                            </div>
+
+                            <div className="space-y-1">
+                                <p className="px-3 text-[9px] font-black text-emerald-300/60 uppercase tracking-[0.3em] mb-2">Agente WhatsApp</p>
+                                <NavLink to="/dashboard/admin/agente-chats" onClick={toggleMenu} className="flex items-center gap-4 text-blue-100/70 px-3 py-2.5 rounded-xl hover:bg-white/5 text-[12px] font-bold uppercase tracking-wide"><MessageSquare size={16} className="text-emerald-400" /> Chats del Agente</NavLink>
+                                <NavLink to="/dashboard/admin/agente-dashboard" onClick={toggleMenu} className="flex items-center gap-4 text-blue-100/70 px-3 py-2.5 rounded-xl hover:bg-white/5 text-[12px] font-bold uppercase tracking-wide"><BarChart3 size={16} className="text-emerald-400" /> Rendimiento & Funnel</NavLink>
                             </div>
 
                             <div className="space-y-1">

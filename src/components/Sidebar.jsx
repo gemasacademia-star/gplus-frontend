@@ -4,7 +4,7 @@ import {
     LayoutDashboard, GraduationCap, UserCog, CalendarRange,
     Settings, LogOut, MapPin, BarChart3, DollarSign,
     ChevronDown, History, CheckCircle, Activity,
-    TicketPercent, Megaphone, Ticket, ShieldAlert, Sparkles, Layers, Gift, PackageCheck, CreditCard
+    TicketPercent, Megaphone, Ticket, ShieldAlert, Sparkles, Layers, Gift, PackageCheck, CreditCard, MessageSquare
 } from 'lucide-react';
 import { logoutService } from '../services/auth.service';
 import toast from 'react-hot-toast';
@@ -18,6 +18,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     // Estado inicial de los menús (Operaciones abierto por defecto)
     const [openMenus, setOpenMenus] = useState({
         'Operaciones': true,
+        'Agente WhatsApp': true,
         'Academia': false,
         'Marketing & Retención': false,
         'Sistema & Soporte': false
@@ -55,6 +56,14 @@ const Sidebar = ({ isOpen, onClose }) => {
                 { icon: CheckCircle, label: 'Validar Pagos', path: '/dashboard/admin/payment-validation' },
                 { icon: DollarSign, label: 'Balance', path: '/dashboard/admin/cash-flow' },
                 { icon: PackageCheck, label: 'Entregas Merch', path: '/dashboard/admin/entregas-merch' },
+            ]
+        },
+        {
+            title: 'Agente WhatsApp',
+            type: 'dropdown',
+            items: [
+                { icon: MessageSquare, label: 'Chats del Agente', path: '/dashboard/admin/agente-chats' },
+                { icon: BarChart3, label: 'Rendimiento & Funnel', path: '/dashboard/admin/agente-dashboard' },
             ]
         },
         {

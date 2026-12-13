@@ -29,6 +29,8 @@ const AdminCashFlow = lazy(() => import('../pages/admin/monthly-transactions/Adm
 const AdminMerchManager = lazy(() => import('../pages/admin/AdminMerchManager'));
 const AdminMerchDeliveries = lazy(() => import('../pages/admin/AdminMerchDeliveries'));
 const AdminPaymentMethodsManager = lazy(() => import('../pages/admin/AdminPaymentMethodsManager'));
+const AdminAgentChats = lazy(() => import('../pages/admin/AdminAgentChats'));
+const AdminAgentDashboard = lazy(() => import('../pages/admin/AdminAgentDashboard'));
 
 // Devuelve el árbol de <Route> del grupo Administrador (ver nota en studentRoutes.jsx
 // sobre por qué es una función y no un componente <AdminRoutes/>).
@@ -56,6 +58,8 @@ export const getAdminRoutes = () => (
             <Route path="admin/cash-flow" element={<AdminCashFlow />} />
             <Route path="admin/merch" element={<AdminMerchManager />} />
             <Route path="admin/entregas-merch" element={<AdminMerchDeliveries />} />
+            <Route path="admin/agente-chats" element={<AdminAgentChats />} />
+            <Route path="admin/agente-dashboard" element={<AdminAgentDashboard />} />
 
             {/* Configuración */}
             <Route path="admin/payment-methods" element={<AdminPaymentMethodsManager />} />

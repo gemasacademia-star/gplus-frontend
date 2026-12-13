@@ -202,4 +202,10 @@ export const API_ROUTES = {
       ? `/historial-academico/resumen-individual?sede_id=${sedeId}`
       : `/historial-academico/resumen-individual`,
   },
+  AGENTE_CHATS: {
+    RESUMEN: "/agente-chats/resumen",
+    DASHBOARD: "/agente-chats/dashboard",
+    CONVERSACIONES: "/agente-chats/conversaciones",
+    MENSAJES: (threadId) => `/agente-chats/conversaciones/${encodeURIComponent(threadId)}/mensajes`,
+  },
 };
