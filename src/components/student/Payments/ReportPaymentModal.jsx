@@ -124,7 +124,7 @@ const ReportPaymentModal = ({ isOpen, onClose, debt, monto, onSuccess }) => {
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-2 md:p-6 bg-brand-primary-dark/90 backdrop-blur-sm animate-in fade-in duration-300">
       <div className="bg-brand-surface w-full max-w-md max-h-[95vh] overflow-y-auto md:overflow-hidden rounded-[2.5rem] md:rounded-[4rem] shadow-2xl flex flex-col border border-white/20 custom-scrollbar">
-        <div className="flex-1 flex flex-col bg-brand-surface">
+        <div className="flex-1 min-h-0 flex flex-col bg-brand-surface">
           <div className="bg-brand-primary p-5 md:p-8 text-white relative">
             <button onClick={onClose} className="absolute top-5 right-6 text-white/50 hover:text-white">
               <X size={24} />
