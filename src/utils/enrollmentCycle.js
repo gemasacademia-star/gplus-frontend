@@ -26,24 +26,39 @@ export const ultimaClaseProgramada = (registros, desde) => {
 /**
  * Previsualización REFERENCIAL del ciclo: cada fecha dentro de los 30 días
  * desde `fechaInicio` cuyo día de semana esté entre `diasSemana` (1=lunes …
- * 7=domingo, igual que `horario.dia_semana`). Las que caen en feriado se
- * devuelven marcadas para que la UI las muestre como "sin clase".
+ * 7=domingo, igual que `horario.dia_semana`). Las fechas que caen en feriado
+ * se devuelven marcadas y esa clase se repone al final (semanas siguientes).
  *
  * El backend sigue siendo autoritativo (enganche de paquetes, reposiciones).
  */
 export const buildCyclePreview = ({ fechaInicio, diasSemana, feriados = [], duracionDias = CYCLE_DAYS }) => {
   if (!fechaInicio || diasSemana.length === 0) return [];
-
   const diasSet = new Set(diasSemana.map(Number));
   const feriadosSet = new Set(feriados.map(toDateKey));
   const inicio = parseISO(fechaInicio);
   const fechas = [];
-
-  for (let i = 0; i < duracionDias; i++) {
-    const dia = addDays(inicio, i);
-    if (!diasSet.has(getISODay(dia))) continue;
-    const key = format(dia, 'yyyy-MM-dd');
-    fechas.push({ fecha: key, diaSemana: getISODay(dia), feriado: feriadosSet.has(key) });
+  // Igual que el backend (calcularFechasPorConteo): por cada día de la semana, tantas
+  // clases como ocurrencias haya en los 30 días; un feriado se salta sin consumir cupo
+  // y esa clase pasa a la semana siguiente.
+  for (const diaSemana of diasSet) {
+    let primera = null;
+    let cantidad = 0;
+    for (let i = 0; i < duracionDias; i++) {
+      const dia = addDays(inicio, i);
+      if (getISODay(dia) !== diaSemana) continue;
+      if (!primera) primera = dia;
+      cantidad += 1;
+    }
+    if (!primera) continue;
+    let candidata = primera;
+    let conClase = 0;
+    for (let semana = 0; semana < 104 && conClase < cantidad; semana++) {
+      const key = format(candidata, 'yyyy-MM-dd');
+      const feriado = feriadosSet.has(key);
+      fechas.push({ fecha: key, diaSemana, feriado });
+      if (!feriado) conClase += 1;
+      candidata = addDays(candidata, 7);
+    }
   }
-  return fechas;
+  return fechas.sort((a, b) => a.fecha.localeCompare(b.fecha));
 };

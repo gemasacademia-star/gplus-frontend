@@ -24,7 +24,7 @@ const CyclePreview = ({ fechas }) => {
               </div>
               <div>
                 <p className="text-[10px] font-black text-brand-primary uppercase italic">{format(d, 'EEE', { locale: es })}</p>
-                {feriado && <p className="text-[8px] font-bold text-brand-muted uppercase">Feriado</p>}
+                {feriado && <p className="text-[8px] font-bold text-brand-muted uppercase">Feriado · se repone</p>}
               </div>
             </div>
           );
@@ -34,7 +34,7 @@ const CyclePreview = ({ fechas }) => {
       <div className="mt-4 flex items-center gap-3 bg-blue-100/50 p-3 rounded-2xl border border-blue-200">
         <Info size={16} className="text-blue-600 shrink-0" />
         <p className="text-[9px] font-bold text-blue-800 uppercase leading-tight italic">
-          Tus 30 días de ciclo contarán a partir de la fecha que inicies. Fechas referenciales: se confirman al generar la matrícula.
+          Tus 30 días de ciclo cuentan desde la fecha que inicies. Si una clase cae en feriado, se repone al final del ciclo. Fechas referenciales: se confirman al generar la matrícula.
         </p>
       </div>
     </div>
